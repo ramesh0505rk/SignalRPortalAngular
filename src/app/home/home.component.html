@@ -1,5 +1,14 @@
 <div class="home-container">
-    <h1>Welcome to the SignalR Portal</h1>
-    <p>This portal allows you to monitor and manage your SignalR connections in real-time.</p>
-    <p>Use the navigation menu to access different features and settings.</p>
+    <h1>Realtime chat</h1>
+    <div class="messages">
+        <div *ngFor="let msg of messages">
+            <strong>{{msg.user}}</strong>: {{msg.message}}
+            <small>{{msg.timestamp | date:'short'}}</small>
+        </div>
+    </div>
+    <div class="input-area">
+        <input [(ngModel)]="user" placeholder="Your name" />
+        <input [(ngModel)]="message" placeholder="Type message..."/>
+        <button (click)="sendMessage()">Send</button>
+    </div>
 </div>
