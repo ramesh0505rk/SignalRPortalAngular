@@ -1,5 +1,15 @@
-<div class="home-container">
-    <h1>Welcome to the SignalR Portal</h1>
-    <p>This portal allows you to monitor and manage your SignalR connections in real-time.</p>
-    <p>Use the navigation menu to access different features and settings.</p>
+<div class="home-container d-flex flex-column justify-content-center align-items-center gap-4">
+    <div class="message-container">
+        <div class="content w-100 h-100">
+            <div *ngFor="let msg of messages" class="messages">
+                <strong>{{msg.user}}:</strong> {{msg.message}}
+                <small>{{msg.timestamp | date:'short'}}</small>
+            </div>
+        </div>
+    </div>
+    <div class="writing-container d-flex flex-column justify-content-center align-items-center gap-2">
+        <input class="form-control w-50" [(ngModel)]="userName" type="text" placeholder="Your name">
+        <input class="form-control w-50" [(ngModel)]="messageText" type="text" placeholder="Write a message">
+        <button class="btn btn-primary w-25" (click)="sendMessage()">Send</button>
+    </div>
 </div>
